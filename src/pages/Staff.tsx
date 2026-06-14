@@ -6,8 +6,6 @@ import {
   Clock, 
   MoreHorizontal,
   Mail,
-  Phone,
-  ArrowRight,
   UserCircle
 } from 'lucide-react';
 import { toast } from 'sonner';

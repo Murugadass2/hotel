@@ -5,7 +5,6 @@ import {
   BookOpen, 
   CreditCard,
   Download,
-  Luggage,
   UserPlus
 } from 'lucide-react';
 import api from '../api/axios';

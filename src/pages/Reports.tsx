@@ -1,9 +1,6 @@
 import React from 'react';
 import { 
-  BarChart, 
-  LineChart, 
   Download, 
-  Filter,
   Calendar,
   Layers,
   Activity,

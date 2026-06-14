@@ -1,10 +1,8 @@
 import React from 'react';
 import { 
-  Wallet, 
   ArrowUpRight, 
   ArrowDownRight, 
   DollarSign,
-  CreditCard,
   History,
   TrendingUp,
   PieChart

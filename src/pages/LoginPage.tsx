@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Ticket, Lock, Mail, Hotel } from 'lucide-react';
+import { Lock, Mail, Hotel } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'sonner';
 import api from '../api/axios';

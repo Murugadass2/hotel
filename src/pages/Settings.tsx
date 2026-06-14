@@ -5,7 +5,6 @@ import {
   Bell, 
   Shield, 
   Moon, 
-  Smartphone,
   Globe,
   Save,
   Hotel,
