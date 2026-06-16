@@ -10,7 +10,10 @@ import {
   Calendar,
   Crown,
   MapPin,
-  Tag
+  Tag,
+  IdCard,
+  Home,
+  BedDouble
 } from 'lucide-react';
 import { toast } from 'sonner';
 import Modal from '../components/Modal';
@@ -22,6 +25,9 @@ const Customers: React.FC = () => {
     email: '',
     phone: '',
     address: '',
+    idProof: '',
+    roomNo: '',
+    roomType: 'Deluxe Room',
     status: 'New'
   });
 
@@ -37,10 +43,10 @@ const Customers: React.FC = () => {
     });
   };
   const customers = [
-    { id: 1, name: 'Robert Fox', email: 'robert.fox@gmail.com', phone: '+1 (555) 012-3456', stays: 12, spent: 4200, status: 'Elite', lastVisit: '2 days ago' },
-    { id: 2, name: 'Jane Cooper', email: 'jane.c@outlook.com', phone: '+1 (555) 012-7890', stays: 4, spent: 1500, status: 'Gold', lastVisit: '1 month ago' },
-    { id: 3, name: 'Wade Warren', email: 'wade.w@yahoo.com', phone: '+1 (555) 012-4567', stays: 1, spent: 450, status: 'New', lastVisit: 'Just now' },
-    { id: 4, name: 'Guy Hawkins', email: 'guy.h@gmail.com', phone: '+1 (555) 012-6543', stays: 8, spent: 2800, status: 'Gold', lastVisit: '1 week ago' },
+    { id: 1, name: 'Robert Fox', email: 'robert.fox@gmail.com', phone: '+91 98765 43210', idProof: 'Aadhar: **** 1234', address: 'Bangalore, KA', roomNo: '101', roomType: 'Deluxe Room', status: 'Elite', lastVisit: '2 days ago' },
+    { id: 2, name: 'Jane Cooper', email: 'jane.c@outlook.com', phone: '+91 87654 32109', idProof: 'PAN: ABCDE1234F', address: 'Chennai, TN', roomNo: '204', roomType: 'Standard Room', status: 'Gold', lastVisit: '1 month ago' },
+    { id: 3, name: 'Wade Warren', email: 'wade.w@yahoo.com', phone: '+91 76543 21098', idProof: 'Driving License', address: 'Mumbai, MH', roomNo: '302', roomType: 'Triple Room', status: 'New', lastVisit: 'Just now' },
+    { id: 4, name: 'Guy Hawkins', email: 'guy.h@gmail.com', phone: '+91 65432 10987', idProof: 'Voter ID', address: 'Delhi, DL', roomNo: '105', roomType: 'Deluxe Room', status: 'Gold', lastVisit: '1 week ago' },
   ];
 
   return (
@@ -113,10 +119,10 @@ const Customers: React.FC = () => {
           <table className="w-full">
             <thead>
               <tr className="bg-background text-soft-slate text-[10px] font-bold uppercase tracking-widest border-b border-border-subtle">
-                <th className="px-8 py-4 text-left">Guest</th>
-                <th className="px-8 py-4 text-left">Internal Contact</th>
+                <th className="px-8 py-4 text-left">Guest / ID Proof</th>
+                <th className="px-8 py-4 text-left">Internal Contact / Address</th>
                 <th className="px-8 py-4 text-left">Membership</th>
-                <th className="px-8 py-4 text-left">Stays/Spend</th>
+                <th className="px-8 py-4 text-left">Last Stay (Room)</th>
                 <th className="px-8 py-4 text-left">Last Interaction</th>
                 <th className="px-8 py-4 text-right">Settings</th>
               </tr>
@@ -135,7 +141,9 @@ const Customers: React.FC = () => {
                       </div>
                       <div>
                         <p className="text-sm font-bold text-primary">{guest.name}</p>
-                        <p className="text-[10px] text-soft-slate font-medium">#{1000 + guest.id}</p>
+                        <p className="text-[10px] text-elegant-gold font-bold flex items-center gap-1">
+                          <IdCard className="w-3 h-3" /> {guest.idProof}
+                        </p>
                       </div>
                     </div>
                   </td>
@@ -145,7 +153,7 @@ const Customers: React.FC = () => {
                         <Mail className="w-3 h-3" /> {guest.email}
                       </div>
                       <div className="flex items-center gap-2 text-xs text-soft-slate">
-                        <Phone className="w-3 h-3" /> {guest.phone}
+                        <MapPin className="w-3 h-3" /> {guest.address}
                       </div>
                     </div>
                   </td>
@@ -162,8 +170,11 @@ const Customers: React.FC = () => {
                     </div>
                   </td>
                   <td className="px-8 py-6">
-                    <p className="text-sm font-bold text-primary">{guest.stays} Stays</p>
-                    <p className="text-[10px] text-green-600 font-bold">${guest.spent.toLocaleString()}</p>
+                    <div className="flex items-center gap-2">
+                       <Home className="w-4 h-4 text-elegant-gold" />
+                       <span className="text-sm font-bold text-primary">{guest.roomNo}</span>
+                       <span className="text-[10px] text-soft-slate font-bold uppercase">({guest.roomType})</span>
+                    </div>
                   </td>
                   <td className="px-8 py-6">
                     <div className="flex items-center gap-2 text-xs text-soft-slate">
@@ -239,6 +250,39 @@ const Customers: React.FC = () => {
                   className="w-full bg-background border-none rounded-xl py-4 pl-12 pr-6 text-sm focus:ring-2 focus:ring-elegant-gold"
                   onChange={(e) => setFormData({...formData, address: e.target.value})}
                 />
+              </div>
+            </div>
+            <div className="col-span-1 space-y-2">
+              <label className="text-[10px] font-bold text-soft-slate uppercase tracking-widest pl-1">ID Proof Details</label>
+              <div className="relative">
+                <IdCard className="absolute left-4 top-1/2 -translate-y-1/2 text-soft-slate w-4 h-4" />
+                <input 
+                  type="text" required
+                  placeholder="e.g. Aadhar / PAN"
+                  className="w-full bg-background border-none rounded-xl py-4 pl-12 pr-6 text-sm focus:ring-2 focus:ring-elegant-gold"
+                  onChange={(e) => setFormData({...formData, idProof: e.target.value})}
+                />
+              </div>
+            </div>
+            <div className="col-span-1 space-y-2">
+              <label className="text-[10px] font-bold text-soft-slate uppercase tracking-widest pl-1">Room Assignment</label>
+              <div className="flex gap-2">
+                <div className="relative flex-1">
+                  <Home className="absolute left-4 top-1/2 -translate-y-1/2 text-soft-slate w-4 h-4" />
+                  <input 
+                    type="text" placeholder="No."
+                    className="w-full bg-background border-none rounded-xl py-4 pl-12 pr-4 text-sm focus:ring-2 focus:ring-elegant-gold"
+                    onChange={(e) => setFormData({...formData, roomNo: e.target.value})}
+                  />
+                </div>
+                <select 
+                  className="w-full bg-background border-none rounded-xl py-4 px-4 text-sm focus:ring-2 focus:ring-elegant-gold appearance-none flex-[2]"
+                  onChange={(e) => setFormData({...formData, roomType: e.target.value})}
+                >
+                  <option value="Standard Room">Standard Rm</option>
+                  <option value="Deluxe Room">Deluxe Rm</option>
+                  <option value="Triple Room">Triple Rm</option>
+                </select>
               </div>
             </div>
             <div className="col-span-2 space-y-2">

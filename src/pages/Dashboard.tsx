@@ -150,7 +150,7 @@ const Dashboard: React.FC = () => {
           </div>
           <div className="mt-6">
             <p className="text-[10px] font-bold text-soft-slate uppercase tracking-widest">Revenue (Monthly)</p>
-            <p className="text-3xl font-bold text-primary mt-1">${stats.monthlyRevenue.toLocaleString()}</p>
+            <p className="text-3xl font-bold text-primary mt-1">₹ {stats.monthlyRevenue.toLocaleString()}</p>
           </div>
         </div>
 
@@ -219,7 +219,7 @@ const Dashboard: React.FC = () => {
             
             <div className="absolute top-10 left-[40%] bg-deep-charcoal text-white px-3 py-2 rounded-lg text-[10px] shadow-xl">
               <p className="opacity-70">Oct 12</p>
-              <p className="font-bold">$12,400</p>
+              <p className="font-bold">₹ 12,400</p>
             </div>
           </div>
 

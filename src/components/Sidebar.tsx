@@ -15,7 +15,7 @@ import { useAuth } from '../context/AuthContext';
 import { toast } from 'sonner';
 
 const Sidebar: React.FC = () => {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const menuItems = [
@@ -42,7 +42,9 @@ const Sidebar: React.FC = () => {
       </div>
 
       <nav className="flex-1 space-y-1 px-4">
-        {menuItems.map((item) => (
+        {menuItems
+          .filter(item => item.label !== 'Staff' || user?.role === 'admin')
+          .map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
@@ -62,9 +64,7 @@ const Sidebar: React.FC = () => {
 
       <div className="px-4 mt-auto space-y-4">
         <button 
-          onClick={() => toast.success('Reservation System Opening...', { 
-            description: 'The new booking wizard is initializing.' 
-          })}
+          onClick={() => navigate('/create-reservation')}
           className="w-full py-4 bg-elegant-gold text-deep-charcoal font-bold rounded-xl flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-lg shadow-elegant-gold/20"
         >
           <PlusCircle className="w-5 h-5" />

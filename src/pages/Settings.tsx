@@ -97,15 +97,15 @@ const Settings: React.FC = () => {
                       <label className="text-[10px] font-bold text-soft-slate uppercase tracking-widest pl-1">Street Address</label>
                       <div className="relative">
                         <MapPin className="absolute left-6 top-1/2 -translate-y-1/2 text-soft-slate w-5 h-5" />
-                        <input type="text" defaultValue="123 Luxury Avenue, Golden Heights, California, 90210" className="w-full bg-background border-none rounded-2xl py-5 pl-14 pr-6 text-sm font-bold focus:ring-2 focus:ring-elegant-gold" />
+                        <input type="text" defaultValue="215 H, Dispensary Road, Fern Hill, Ooty, Tamil Nadu 643004" className="w-full bg-background border-none rounded-2xl py-5 pl-14 pr-6 text-sm font-bold focus:ring-2 focus:ring-elegant-gold" />
                       </div>
                    </div>
                    <div className="col-span-2 md:col-span-1 space-y-2">
                       <label className="text-[10px] font-bold text-soft-slate uppercase tracking-widest pl-1">Accounting Currency</label>
-                      <select className="w-full bg-background border-none rounded-2xl py-5 px-6 text-sm font-bold focus:ring-2 focus:ring-elegant-gold appearance-none">
+                      <select className="w-full bg-background border-none rounded-2xl py-5 px-6 text-sm font-bold focus:ring-2 focus:ring-elegant-gold appearance-none" defaultValue="INR (₹)">
+                         <option>INR (₹)</option>
                          <option>USD ($)</option>
                          <option>EUR (€)</option>
-                         <option>INR (₹)</option>
                       </select>
                    </div>
                    <div className="col-span-2 md:col-span-1 space-y-2">
@@ -135,7 +135,7 @@ const Settings: React.FC = () => {
                       </div>
                    </div>
                    <div>
-                      <h3 className="text-3xl font-bold text-primary">Murugadass</h3>
+                      <h3 className="text-3xl font-bold text-primary">Hari</h3>
                       <p className="text-soft-slate">Super Admin • Drizzle Drop Inn</p>
                       <span className="mt-3 inline-block px-4 py-1 rounded-full bg-green-50 text-green-600 text-[10px] font-bold uppercase tracking-wider">Active Account</span>
                    </div>
@@ -143,7 +143,7 @@ const Settings: React.FC = () => {
                 <div className="grid grid-cols-2 gap-8">
                    <div className="space-y-2">
                       <label className="text-[10px] font-bold text-soft-slate uppercase tracking-widest pl-1">Display Name</label>
-                      <input type="text" defaultValue="Murugadass" className="w-full bg-background border-none rounded-2xl py-5 px-6 text-sm font-bold focus:ring-2 focus:ring-elegant-gold" />
+                      <input type="text" defaultValue="Hari" className="w-full bg-background border-none rounded-2xl py-5 px-6 text-sm font-bold focus:ring-2 focus:ring-elegant-gold" />
                    </div>
                    <div className="space-y-2">
                       <label className="text-[10px] font-bold text-soft-slate uppercase tracking-widest pl-1">Direct Phone</label>

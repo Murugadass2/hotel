@@ -12,6 +12,8 @@ import Finance from './pages/Finance';
 import Invoices from './pages/Invoices';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
+import CreateReservationPage from './pages/CreateReservationPage';
+import ReservationReceiptPage from './pages/ReservationReceiptPage';
 
 const App: React.FC = () => {
   return (
@@ -24,6 +26,8 @@ const App: React.FC = () => {
           <Route element={<Layout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/reservations" element={<Reservations />} />
+            <Route path="/create-reservation" element={<CreateReservationPage />} />
+            <Route path="/reservation-receipt" element={<ReservationReceiptPage />} />
             <Route path="/customers" element={<Customers />} />
             <Route path="/staff" element={<Staff />} />
             <Route path="/finance" element={<Finance />} />

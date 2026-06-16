@@ -60,17 +60,17 @@ const Invoices: React.FC = () => {
          <div className="glass-card p-8 rounded-3xl">
             <CheckCircle2 className="w-8 h-8 text-green-600 mb-4" />
             <p className="text-[10px] font-bold text-soft-slate uppercase tracking-widest">Total Collected</p>
-            <p className="text-3xl font-bold text-primary mt-1">$42,900</p>
+            <p className="text-3xl font-bold text-primary mt-1">₹ 42,900</p>
          </div>
          <div className="glass-card p-8 rounded-3xl">
             <Clock className="w-8 h-8 text-yellow-600 mb-4" />
             <p className="text-[10px] font-bold text-soft-slate uppercase tracking-widest">Pending Payment</p>
-            <p className="text-3xl font-bold text-primary mt-1">$12,400</p>
+            <p className="text-3xl font-bold text-primary mt-1">₹ 12,400</p>
          </div>
          <div className="glass-card p-8 rounded-3xl border-red-100">
             <AlertCircle className="w-8 h-8 text-red-600 mb-4" />
             <p className="text-[10px] font-bold text-soft-slate uppercase tracking-widest">Overdue</p>
-            <p className="text-3xl font-bold text-red-600 mt-1">$2,100</p>
+            <p className="text-3xl font-bold text-red-600 mt-1">₹ 2,100</p>
          </div>
          <div className="glass-card p-8 rounded-3xl bg-primary text-white">
             <CreditCard className="w-8 h-8 text-elegant-gold mb-4" />
@@ -110,7 +110,7 @@ const Invoices: React.FC = () => {
                      </div>
                   </td>
                   <td className="px-8 py-8">
-                     <p className="text-sm font-bold text-primary">${inv.amount.toLocaleString()}</p>
+                     <p className="text-sm font-bold text-primary">₹ {inv.amount.toLocaleString()}</p>
                   </td>
                   <td className="px-8 py-8">
                      <span className={`px-4 py-1.5 rounded-full text-[10px] font-bold uppercase ${
@@ -173,16 +173,16 @@ const Invoices: React.FC = () => {
               </div>
               <div className="p-6 bg-background rounded-2xl border border-border-subtle">
                  <p className="text-[10px] font-bold text-soft-slate uppercase tracking-widest">Net Revenue</p>
-                 <p className="text-2xl font-bold text-green-600 mt-1">$142,500</p>
+                 <p className="text-2xl font-bold text-green-600 mt-1">₹ 1,42,500</p>
               </div>
            </div>
            
            <div className="space-y-3">
               <h4 className="text-sm font-bold text-primary">Revenue by Stream</h4>
               {[
-                { label: 'Room Bookings', value: '$120k', percent: 85 },
-                { label: 'Food & Beverage', value: '$15k', percent: 10 },
-                { label: 'Spa & Wellness', value: '$7.5k', percent: 5 },
+                { label: 'Room Bookings', value: '₹ 120k', percent: 85 },
+                { label: 'Food & Beverage', value: '₹ 15k', percent: 10 },
+                { label: 'Spa & Wellness', value: '₹ 7.5k', percent: 5 },
               ].map((item, i) => (
                 <div key={i} className="flex items-center justify-between p-4 bg-background/50 rounded-xl">
                    <div className="flex items-center gap-3">

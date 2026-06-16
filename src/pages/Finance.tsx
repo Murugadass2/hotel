@@ -30,7 +30,7 @@ const Finance: React.FC = () => {
         <div className="bg-deep-charcoal p-8 rounded-3xl text-white relative overflow-hidden group">
           <div className="relative z-10">
             <p className="text-elegant-gold text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Current Balance</p>
-            <h3 className="text-4xl font-bold">$124,500.00</h3>
+            <h3 className="text-4xl font-bold">₹ 1,24,500.00</h3>
             <div className="mt-8 flex items-center gap-4">
                <div className="flex -space-x-2">
                  <div className="w-8 h-8 rounded-full border-2 border-deep-charcoal bg-white/10" />
@@ -53,7 +53,7 @@ const Finance: React.FC = () => {
           </div>
           <div>
             <p className="text-soft-slate text-[10px] font-bold uppercase tracking-widest">Monthly Income</p>
-            <p className="text-3xl font-bold text-primary mt-1">$42,900</p>
+            <p className="text-3xl font-bold text-primary mt-1">₹ 42,900</p>
           </div>
         </div>
 
@@ -66,7 +66,7 @@ const Finance: React.FC = () => {
           </div>
           <div>
             <p className="text-soft-slate text-[10px] font-bold uppercase tracking-widest">Monthly Expenses</p>
-            <p className="text-3xl font-bold text-primary mt-1">$12,400</p>
+            <p className="text-3xl font-bold text-primary mt-1">₹ 12,400</p>
           </div>
         </div>
       </div>
@@ -111,7 +111,7 @@ const Finance: React.FC = () => {
                       </span>
                     </td>
                     <td className={`px-8 py-6 text-right font-bold text-sm ${tx.type === 'Income' ? 'text-green-600' : 'text-red-600'}`}>
-                      {tx.type === 'Income' ? '+' : '-'}${tx.amount.toFixed(2)}
+                      {tx.type === 'Income' ? '+' : '-'}₹ {tx.amount.toFixed(2)}
                     </td>
                   </tr>
                 ))}

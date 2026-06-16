@@ -18,7 +18,7 @@ const LoginPage: React.FC = () => {
     if (email === 'admin12@gmail.com' && password === 'admin@123') {
       const mockUser = {
         id: 1,
-        full_name: 'Murugadass (Admin)',
+        full_name: 'Hari (Admin)',
         email: 'admin12@gmail.com',
         role: 'admin'
       };

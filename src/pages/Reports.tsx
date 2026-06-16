@@ -43,8 +43,8 @@ const Reports: React.FC = () => {
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
          {[
-           { label: 'Avg Daily Rate', value: '$240', change: '+5.4%' },
-           { label: 'RevPAR', value: '$196', change: '+3.2%' },
+           { label: 'Avg Daily Rate', value: '₹ 240', change: '+5.4%' },
+           { label: 'RevPAR', value: '₹ 196', change: '+3.2%' },
            { label: 'Guest Satisfaction', value: '4.8/5', change: '+0.4%' },
            { label: 'Loyalty Rate', value: '28%', change: '+12%' },
          ].map((stat, i) => (
@@ -119,7 +119,7 @@ const Reports: React.FC = () => {
            <div className="p-8 rounded-2xl bg-primary text-white">
               <h3 className="font-bold mb-2">Insight</h3>
               <p className="text-xs text-white/70 leading-relaxed">
-                Direct bookings have increased by 12% compared to last period, reducing commission costs by $2.4k.
+                Direct bookings have increased by 12% compared to last period, reducing commission costs by ₹ 2.4k.
               </p>
               <button className="mt-4 text-xs font-bold text-elegant-gold flex items-center gap-1">
                 Explore Direct Marketing <ArrowUpRight className="w-3 h-3" />

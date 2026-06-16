@@ -12,12 +12,15 @@ import {
   AlertCircle,
   User,
   Bed,
-  Clock
+  Clock,
+  FileText
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import Modal from '../components/Modal';
 
 const Reservations: React.FC = () => {
+  const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     guestName: '',
@@ -57,13 +60,22 @@ const Reservations: React.FC = () => {
              ))}
           </div>
         </div>
-        <button 
-          onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-bold text-sm shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform"
-        >
-           <Plus className="w-5 h-5" />
-           Create Reservation
-        </button>
+        <div className="flex gap-4">
+          <button 
+            onClick={() => navigate('/reservation-receipt')}
+            className="flex items-center gap-2 px-6 py-3 bg-white border border-border-subtle text-primary rounded-xl font-bold text-sm hover:bg-gray-50 transition-all shadow-sm"
+          >
+             <FileText className="w-5 h-5 text-elegant-gold" />
+             Generate Receipt
+          </button>
+          <button 
+            onClick={() => navigate('/create-reservation')}
+            className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-bold text-sm shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform"
+          >
+             <Plus className="w-5 h-5" />
+             Create Reservation
+          </button>
+        </div>
       </header>
 
       {/* Modal is added at the end */}
